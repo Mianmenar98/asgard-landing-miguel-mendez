@@ -3,333 +3,549 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Valhalla — Auditoría técnica de software, seguridad y optimización de rendimiento para equipos de ingeniería.">
-  <title>Asgard Home| </title>
+  <meta name="description" content="Asgard Home: software de gestión del hogar con inteligencia artificial para controlar luces, energía, cámaras y seguridad desde un solo lugar.">
+  <title>Asgard Home — Una nueva era para controlar tu hogar</title>
 
-  <!-- Tipografía Inter -->
+  <!--Google Fonts-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Plus A (Opción 2): Bootstrap 5.3 solo CSS antes de styles.css -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
-  <!-- Hoja de estilos propia -->
+  <!--CSS-->
   <link rel="stylesheet" href="css/styles.css">
+
+  <!--Plus A: Tailwind-->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: {
+        preflight: false
+      },
+      theme: {
+        extend: {
+          colors: {
+            bg: '#050708',
+            surface: '#101416',
+            border: '#262C2F',
+            light: '#FFFFFF',
+            ink: '#0B0E10',
+            muted: '#8C959A',
+            accent: '#2BE3EB',
+            'on-accent': '#041214',
+            error: '#FF6B6B'
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif']
+          },
+          borderRadius: {
+            pill: '999px',
+            card: '20px',
+            block: '32px'
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
+<body class="theme-dark">
 
-  <a href="#main-content" class="vh-skip-link">Saltar al contenido principal</a>
+  <!--ENCABEZADO-->
+  <header id="home" class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Asgard Home - Inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Asgard Home</span>
+      </a>
 
-  <!-- ================= HEADER & NAVEGACIÓN ================= -->
-  <header class="vh-header">
-    <div class="vh-container vh-navbar">
-      <a href="#home" class="vh-brand">Asgard</a>
-
-      <input type="checkbox" id="nav-toggle" class="vh-nav-checkbox" aria-label="Abrir o cerrar menú de navegación">
-      <label for="nav-toggle" class="vh-nav-toggle" tabindex="0">
-        <span class="vh-hamburger" aria-hidden="true"></span>
-        <span class="vh-sr-only">Menú</span>
-      </label>
-
-      <nav class="vh-nav" aria-label="Navegación principal">
-        <ul class="vh-nav-list">
-          <li><a href="#home" class="vh-nav-link">Inicio</a></li>
-          <li><a href="#about" class="vh-nav-link">Nosotros</a></li>
-          <li><a href="#services" class="vh-nav-link">Funcionalidades</a></li>
-          <li><a href="#testimonials" class="vh-nav-link">historias</a></li>
-          <li><a href="#pricing" class="vh-nav-link">Planes</a></li>
+      <!--Navegación-->
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#features">Funcionalidades</a></li>
+          <li><a href="#stories">Historias</a></li>
+          <li><a href="#pricing">Planes</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <a href="#platforms" class="btn btn-outline-light">Descargar</a>
+
+        <!--Menú móvil-->
+        <details class="mobile-nav">
+          <summary class="mobile-nav-toggle" aria-label="Abrir menú de navegación">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </summary>
+          <nav class="mobile-nav-panel" aria-label="Navegación móvil">
+            <ul>
+              <li><a href="#home">Inicio</a></li>
+              <li><a href="#about">Nosotros</a></li>
+              <li><a href="#features">Funcionalidades</a></li>
+              <li><a href="#stories">Historias</a></li>
+              <li><a href="#pricing">Planes</a></li>
+              <li><a href="#platforms">Descargar</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
+  <main>
+    <!--HERO-->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-card theme-light">
+          <div class="hero-copy">
+            <h1 id="hero-title">Una nueva era para controlar tu hogar</h1>
+            <p class="hero-subtitle">Gestiona las luces, la energía y la seguridad de tu casa desde un solo lugar.</p>
+            <a href="#newsletter" class="btn btn-dark">Empieza gratis</a>
+          </div>
 
-    
-    <section id="home" class="vh-hero">
-      <div class="vh-container vh-hero-content">
-        <h1 class="vh-hero-title">
-          <span class="vh-hero-lime">"Una nueva era para controlar tu hogar"</span>
-          
-        </h1>
-        <p class="vh-hero-subtitle">
-          Gestiona las luces, la energía y la seguridad de tu casa desde un solo lugar.
-        </p>
+          <!--Panel de vista previa-->
+          <aside class="preview-window" aria-label="Vista previa del panel de control de Asgard Home">
+            <div class="preview-sidebar" aria-hidden="true">
+              <span class="preview-dot preview-dot-accent"></span>
+              <span class="preview-bar active"></span>
+              <span class="preview-bar"></span>
+              <span class="preview-bar"></span>
+              <span class="preview-bar"></span>
+            </div>
 
-        <form action="#faq" method="get" class="vh-pill-form">
-          <label for="hero-email" class="vh-sr-only">Correo electrónico corporativo</label>
-          <input type="email" id="hero-email" name="email" placeholder="ejemplo@empresa.com" required class="vh-pill-input">
-          <button type="submit" class="vh-pill-btn">Empieza gratis</button>
-        </form>
+            <div class="preview-main">
+              <div class="preview-topbar">
+                <div>
+                  <p class="preview-greeting">Hola, Andrea</p>
+                  <p class="preview-status">Tus dispositivos están bajo control.</p>
+                </div>
+                <span class="preview-live-badge">IA Activa</span>
+              </div>
+
+              <!--Ambientes-->
+              <ul class="room-chips" aria-label="Ambientes del hogar">
+                <li class="chip chip-active">Sala</li>
+                <li class="chip">Habitación</li>
+                <li class="chip">Cocina</li>
+                <li class="chip">Terraza</li>
+              </ul>
+
+              <!--indicadores-->
+              <dl class="metrics-grid">
+                <div class="metric-card">
+                  <dt class="metric-label">Temperatura interior</dt>
+                  <dd class="metric-value">22 °C</dd>
+                </div>
+                <div class="metric-card">
+                  <dt class="metric-label">Consumo de hoy</dt>
+                  <dd class="metric-value">18 kWh</dd>
+                </div>
+                <div class="metric-card">
+                  <dt class="metric-label">Dispositivos conectados</dt>
+                  <dd class="metric-value">12</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- ================= 2. NOSOTROS (#about) ================= -->
-    <section id="about" class="vh-section">
-      <div class="vh-container vh-grid-2">
-        <div class="vh-about-copy">
-          <span class="vh-eyebrow">Nosotros</span>
-          <h2 class="vh-section-title">El mejor lugar para auditar tu software</h2>
-          <p class="vh-section-text">
-            Combinamos análisis estático automatizado, pruebas de penetración y revisión manual de arquitectura para entregar diagnósticos claros y accionables.
-          </p>
-          <a href="#services" class="vh-pill-btn">
-            <span>Conocer más</span>
-            <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18" aria-hidden="true">
-          </a>
-        </div>
-
-        <figure class="vh-about-media">
-          <img src="assets/img/about-audit.svg" alt="Panel de auditoría técnica de código de Valhalla" width="560" height="480" loading="lazy">
-        </figure>
+    <!--ALIADOS-->
+    <section class="partners-section" aria-label="Aliados tecnológicos">
+      <div class="container">
+        <p class="partners-title">En alianza con fabricantes de dispositivos inteligentes</p>
+        <ul class="partners-list">
+          <li>Fjord</li>
+          <li>Nordlys</li>
+          <li>Runa Labs</li>
+          <li>Bifrost</li>
+          <li>Skald Audio</li>
+        </ul>
       </div>
     </section>
 
-    <!-- ================= 3. SERVICIOS (#services) ================= -->
-    <section id="services" class="vh-section vh-services-glow">
-      <div class="vh-container vh-grid-2 vh-grid-align-start">
-        <div class="vh-services-intro">
-          <span class="vh-eyebrow">Servicios</span>
-          <h2 class="vh-section-title">Respaldamos equipos de ingeniería en todo el mundo</h2>
-          <p class="vh-section-text">
-            Acompañamos cada etapa de tu ciclo de desarrollo con auditorías especializadas, métricas verificables y soporte técnico directo.
-          </p>
+    <!--NOSOTROS-->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag">Nosotros</span>
+          <h2 id="about-title">Conoce Asgard Home</h2>
+          <p class="section-description">Software de gestión del hogar con inteligencia artificial que aumenta la seguridad de tu casa y conecta todos tus dispositivos.</p>
+        </header>
+
+        <div class="about-grid">
+          <article class="card about-card">
+            <img src="assets/img/img1.jpg" alt="Dispositivos inteligentes conectados en una sala moderna" width="400" height="240" loading="lazy">
+            <div class="card-body">
+              <h3>Integración con cientos de dispositivos</h3>
+              <p>Conecta más de 200 dispositivos inteligentes de forma sencilla.</p>
+              <a href="#features" class="text-link">Conoce más</a>
+            </div>
+          </article>
+
+          <article class="card about-card">
+            <img src="assets/img/img2.jpg" alt="Familia disfrutando de su hogar conectado" width="400" height="240" loading="lazy">
+            <div class="card-body">
+              <h3>Fácil de usar para toda la familia</h3>
+              <p>Funciones pensadas para que cualquier persona de la casa la use sin complicaciones.</p>
+              <a href="#features" class="text-link">Conoce más</a>
+            </div>
+          </article>
+
+          <article class="card about-card">
+            <img src="assets/img/img3.jpg" alt="Iluminación ambiental controlada por habitación" width="400" height="240" loading="lazy">
+            <div class="card-body">
+              <h3>Control de cada habitación</h3>
+              <p>Administra cada espacio de tu casa, incluso cuando estás lejos.</p>
+              <a href="#features" class="text-link">Conoce más</a>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <ul class="vh-services-list">
-          <li class="vh-service-item">
-            <div class="vh-icon-circle" aria-hidden="true">
-              <img src="assets/icons/pulse.svg" alt="" width="22" height="22">
-            </div>
-            <div>
-              <h3 class="vh-service-title">Auditoría de código</h3>
-              <p class="vh-service-desc">
-                Revisión profunda de arquitectura, calidad, mantenibilidad y cumplimiento de estándares modernos.
-              </p>
-            </div>
+    <!--FUNCIONALIDADES-->
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag">Funcionalidades</span>
+          <h2 id="features-title">Controla todo, desde cualquier lugar</h2>
+          <p class="section-description">Estas son algunas funciones que hacen más fácil la gestión de tu hogar.</p>
+        </header>
+
+        <ul class="features-grid">
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+            </span>
+            <h3>Clima en casa</h3>
+            <p>Consulta el clima de tu zona en cualquier momento.</p>
           </li>
 
-          <li class="vh-service-item">
-            <div class="vh-icon-circle" aria-hidden="true">
-              <img src="assets/icons/shield.svg" alt="" width="22" height="22">
-            </div>
-            <div>
-              <h3 class="vh-service-title">Seguridad y pentesting</h3>
-              <p class="vh-service-desc">
-                Identificación temprana de vectores de ataque y plan de remediación priorizado por nivel de riesgo.
-              </p>
-            </div>
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <h3>Consumo de energía</h3>
+            <p>Controla cuánta energía consume cada dispositivo.</p>
           </li>
 
-          <li class="vh-service-item">
-            <div class="vh-icon-circle" aria-hidden="true">
-              <img src="assets/icons/bolt.svg" alt="" width="22" height="22">
-            </div>
-            <div>
-              <h3 class="vh-service-title">Optimización de rendimiento</h3>
-              <p class="vh-service-desc">
-                Análisis de latencia, consultas críticas y consumo de memoria bajo escenarios de alta concurrencia.
-              </p>
-            </div>
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+            <h3>Cámaras</h3>
+            <p>Revisa la actividad de tu casa en tiempo real.</p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span>
+            <h3>Música</h3>
+            <p>Reproduce tus canciones favoritas en cualquier habitación.</p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <h3>Analítica</h3>
+            <p>Analiza el uso de tus dispositivos semana a semana.</p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </span>
+            <h3>Habitaciones</h3>
+            <p>Configura cada espacio a tu medida.</p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </span>
+            <h3>Billetera</h3>
+            <p>Paga los servicios de tu hogar más fácil.</p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h3>Accesos compartidos</h3>
+            <p>Comparte el control con las personas en quienes confías.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ================= 4 & 5. FAQ Y CONTACTO (#faq) ================= -->
-    <section id="faq" class="vh-section">
-      <div class="vh-container vh-grid-faq">
-        <div class="vh-faq-list" aria-label="Preguntas frecuentes">
-          <details class="vh-faq-item" open>
-            <summary class="vh-faq-question">
-              <span>¿Cómo me registro para auditar mi proyecto?</span>
-              <span class="vh-faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <p class="vh-faq-answer">
-              Ingresa tu correo en cualquiera de nuestros formularios o elige un plan; te contactaremos en menos de 24 horas para definir el alcance técnico.
-            </p>
-          </details>
-
-          <details class="vh-faq-item">
-            <summary class="vh-faq-question">
-              <span>¿Qué debo preparar antes de comenzar?</span>
-              <span class="vh-faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <p class="vh-faq-answer">
-              Solo necesitas otorgar acceso de lectura al repositorio, compartir el diagrama de arquitectura y habilitar un entorno de pruebas aislado.
-            </p>
-          </details>
-
-          <details class="vh-faq-item">
-            <summary class="vh-faq-question">
-              <span>¿Incluyen acompañamiento para corregir los hallazgos?</span>
-              <span class="vh-faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <p class="vh-faq-answer">
-              Sí. Cada reporte incluye ejemplos de corrección y una sesión de revisión conjunta con nuestros ingenieros líderes.
-            </p>
-          </details>
-        </div>
-
-        <aside class="vh-help-box">
-          <h2 class="vh-section-title">¿Cómo podemos ayudarte?</h2>
-          <p class="vh-section-text">
-            Suscríbete a nuestro boletín técnico. Actualizamos periódicamente disponibilidad de auditorías y guías de seguridad.
-          </p>
-
-          <form action="#home" method="get" class="vh-pill-form">
-            <label for="faq-email" class="vh-sr-only">Tu correo electrónico</label>
-            <input type="email" id="faq-email" name="newsletter" placeholder="ejemplo@empresa.com" required class="vh-pill-input">
-            <button type="submit" class="vh-pill-btn">Enviar</button>
-          </form>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ================= PLUS A: PRECIOS (#pricing · Bootstrap 5.3 CSS) ================= -->
-    <section id="pricing" class="vh-section" data-bs-theme="dark">
+    <!--HISTORIAS-->
+    <section id="stories" class="section" aria-labelledby="stories-title">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="vh-eyebrow">Precios</span>
-          <h2 class="vh-section-title mt-2">Planes transparentes por repositorio</h2>
-          <p class="vh-section-text mx-auto">
-            Escala la seguridad y calidad de tu software con tarifas mensuales predecibles y sin contratos forzosos.
+        <header class="section-header">
+          <h2 id="stories-title">Historias detrás de Asgard</h2>
+          <p class="section-description">Conoce cómo nació Asgard y cómo la usan cientos de familias.</p>
+        </header>
+
+        <div class="stories-track">
+          <article id="story-1" class="card story-card">
+            <div class="story-author">
+              <img src="assets/img/laura.jpg" alt="Retrato de Laura Gómez" width="48" height="48" loading="lazy">
+              <div>
+                <h3 class="author-name">Laura Gómez</h3>
+                <p class="author-role">Directora de tecnología</p>
+              </div>
+            </div>
+            <p class="story-quote">Cómo conectamos 200 dispositivos en un solo panel</p>
+            <a href="#newsletter" class="text-link">Recibe la historia completa &rarr;</a>
+          </article>
+
+          <article id="story-2" class="card story-card">
+            <div class="story-author">
+              <img src="assets/img/andres.jpg" alt="Retrato de Andrés Patiño" width="48" height="48" loading="lazy">
+              <div>
+                <h3 class="author-name">Andrés Patiño</h3>
+                <p class="author-role">Gerente de negocios</p>
+              </div>
+            </div>
+            <p class="story-quote">Lo que aprendimos al presentar Asgard a los inversionistas</p>
+            <a href="#newsletter" class="text-link">Recibe la historia completa &rarr;</a>
+          </article>
+
+          <article id="story-3" class="card story-card">
+            <div class="story-author">
+              <img src="assets/img/sara.jpg" alt="Retrato de Sara Henao" width="48" height="48" loading="lazy">
+              <div>
+                <h3 class="author-name">Sara Henao</h3>
+                <p class="author-role">Ingeniera de IA</p>
+              </div>
+            </div>
+            <p class="story-quote">Cómo enseñamos a Asgard a entender cada hogar</p>
+            <a href="#newsletter" class="text-link">Recibe la historia completa &rarr;</a>
+          </article>
+
+          <article id="story-4" class="card story-card">
+            <div class="story-author">
+              <img src="assets/img/felipe.jpg" alt="Retrato de Felipe Ruiz" width="48" height="48" loading="lazy">
+              <div>
+                <h3 class="author-name">Felipe Ruiz</h3>
+                <p class="author-role">Líder de diseño</p>
+              </div>
+            </div>
+            <p class="story-quote">Por qué diseñamos pensando en abuelos y niños</p>
+            <a href="#newsletter" class="text-link">Recibe la historia completa &rarr;</a>
+          </article>
+        </div>
+
+        <!--indicadores circulares-->
+        <nav class="story-dots" aria-label="Navegar entre historias">
+          <a href="#story-1" aria-label="Ver historia 1: Laura Gómez"><span class="sr-only">Historia 1</span></a>
+          <a href="#story-2" aria-label="Ver historia 2: Andrés Patiño"><span class="sr-only">Historia 2</span></a>
+          <a href="#story-3" aria-label="Ver historia 3: Sara Henao"><span class="sr-only">Historia 3</span></a>
+          <a href="#story-4" aria-label="Ver historia 4: Felipe Ruiz"><span class="sr-only">Historia 4</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!--PLUS A: PLANES-->
+    <section id="pricing" aria-labelledby="pricing-title" class="py-16 px-4 sm:px-6 lg:px-8 font-sans">
+      <div class="max-w-6xl mx-auto">
+        <header class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-4 py-1.5 rounded-pill text-xs font-medium bg-surface text-accent border border-border mb-4">
+            Planes
+          </span>
+          <h2 id="pricing-title" class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white mb-3">
+            Un plan para cada tipo de hogar
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            Empieza hoy y escala el control inteligente de tu casa cuando lo necesites.
           </p>
-        </div>
+        </header>
 
-        <div class="row row-cols-1 row-cols-lg-3 g-4 align-items-stretch">
-          <!-- Plan Básico -->
-          <div class="col">
-            <article class="card h-100 rounded-4 p-4 d-flex flex-column justify-content-between">
-              <div>
-                <h3 class="h5 fw-bold mb-2">Básico</h3>
-                <p class="display-6 fw-bold mb-1">$40 <span class="fs-6 fw-normal text-secondary">USD / mes</span></p>
-                <p class="small text-secondary mb-4">Por repositorio · Ideal para startups tempranas</p>
-                <ul class="list-group list-group-flush mb-4">
-                  <li class="list-group-item bg-transparent px-0">Análisis estático automatizado semanal</li>
-                  <li class="list-group-item bg-transparent px-0">Reporte ejecutivo de vulnerabilidades</li>
-                  <li class="list-group-item bg-transparent px-0">Soporte técnico por correo en 48 h</li>
-                </ul>
-              </div>
-              <a href="#faq" class="btn btn-outline-light rounded-pill fw-semibold w-100 py-2">Elegir Básico</a>
-            </article>
+        <!--Selector Mensual / Anual-->
+        <fieldset class="border-0 p-0 m-0">
+          <legend class="sr-only">Frecuencia de facturación</legend>
+
+          <input type="radio" name="billing-cycle" id="billing-monthly" class="peer/monthly sr-only" checked>
+          <input type="radio" name="billing-cycle" id="billing-yearly" class="peer/yearly sr-only">
+
+          <div class="flex justify-center items-center gap-2 bg-surface border border-border rounded-pill p-1.5 w-fit mx-auto mb-10 peer-checked/monthly:[&_.lbl-monthly]:bg-accent peer-checked/monthly:[&_.lbl-monthly]:text-on-accent peer-checked/yearly:[&_.lbl-yearly]:bg-accent peer-checked/yearly:[&_.lbl-yearly]:text-on-accent">
+            <label for="billing-monthly" class="lbl-monthly cursor-pointer px-5 py-2 rounded-pill text-sm font-medium text-muted transition-colors select-none">
+              Mensual
+            </label>
+            <label for="billing-yearly" class="lbl-yearly cursor-pointer px-5 py-2 rounded-pill text-sm font-medium text-muted transition-colors select-none">
+              Anual
+            </label>
           </div>
 
-          <!-- Plan Pro (Destacado) -->
-          <div class="col">
-            <article class="card vh-card-featured h-100 rounded-4 p-4 d-flex flex-column justify-content-between">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch peer-checked/yearly:[&_.price-monthly]:hidden peer-checked/yearly:[&_.price-yearly]:inline">
+            <!-- Plan Hogar -->
+            <article class="bg-surface border border-border rounded-card p-6 sm:p-8 flex flex-col justify-between transition-transform hover:-translate-y-1">
               <div>
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h3 class="h5 fw-bold mb-0">Pro</h3>
-                  <span class="badge rounded-pill vh-badge-lime px-3 py-2">Más popular</span>
+                <h3 class="text-xl font-semibold text-white mb-2">Hogar</h3>
+                <p class="text-sm text-muted mb-6">Ideal para apartamentos y espacios pequeños.</p>
+
+                <div class="mb-6">
+                  <span class="price-monthly text-2xl sm:text-3xl font-semibold text-white">19.900 COP <span class="text-sm font-normal text-muted">al mes</span></span>
+                  <span class="price-yearly hidden text-2xl sm:text-3xl font-semibold text-white">199.000 COP <span class="text-sm font-normal text-muted">al año</span></span>
                 </div>
-                <p class="display-6 fw-bold mb-1">$70 <span class="fs-6 fw-normal text-secondary">USD / mes</span></p>
-                <p class="small text-secondary mb-4">Por repositorio · Para equipos en crecimiento</p>
-                <ul class="list-group list-group-flush mb-4">
-                  <li class="list-group-item bg-transparent px-0">Auditoría manual y automática quincenal</li>
-                  <li class="list-group-item bg-transparent px-0">Revisión de arquitectura y rendimiento</li>
-                  <li class="list-group-item bg-transparent px-0">Sesión de seguimiento con ingeniero líder</li>
+
+                <ul class="space-y-3 text-sm text-muted mb-8 list-none p-0">
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Hasta 10 dispositivos</li>
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> 1 usuario</li>
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Soporte por correo</li>
                 </ul>
               </div>
-              <a href="#faq" class="btn vh-btn-lime rounded-pill fw-semibold w-100 py-2">Elegir Pro</a>
+
+              <a href="#newsletter" class="block text-center w-full py-3 px-6 rounded-pill border border-border text-white text-sm font-medium no-underline transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                Elegir plan
+              </a>
+            </article>
+
+            <!--Plan Familia-->
+            <article class="bg-surface border-2 border-accent rounded-card p-6 sm:p-8 flex flex-col justify-between relative transition-transform hover:-translate-y-1">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="text-xl font-semibold text-white">Familia</h3>
+                  <span class="px-3 py-1 rounded-pill text-xs font-semibold bg-accent text-on-accent">Recomendado</span>
+                </div>
+                <p class="text-sm text-muted mb-6">Control total y seguridad avanzada para toda la familia.</p>
+
+                <div class="mb-6">
+                  <span class="price-monthly text-2xl sm:text-3xl font-semibold text-white">39.900 COP <span class="text-sm font-normal text-muted">al mes</span></span>
+                  <span class="price-yearly hidden text-2xl sm:text-3xl font-semibold text-white">399.000 COP <span class="text-sm font-normal text-muted">al año</span></span>
+                </div>
+
+                <ul class="space-y-3 text-sm text-white mb-8 list-none p-0">
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Hasta 50 dispositivos</li>
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> 5 usuarios</li>
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Historial de cámaras de 7 días</li>
+                </ul>
+              </div>
+
+              <a href="#newsletter" class="block text-center w-full py-3 px-6 rounded-pill bg-accent text-on-accent text-sm font-semibold no-underline transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                Elegir plan
+              </a>
+            </article>
+
+            <!--Plan Pro-->
+            <article class="bg-surface border border-border rounded-card p-6 sm:p-8 flex flex-col justify-between transition-transform hover:-translate-y-1">
+              <div>
+                <h3 class="text-xl font-semibold text-white mb-2">Pro</h3>
+                <p class="text-sm text-muted mb-6">Para residencias grandes y automatización sin límites.</p>
+
+                <div class="mb-6">
+                  <span class="price-monthly text-2xl sm:text-3xl font-semibold text-white">69.900 COP <span class="text-sm font-normal text-muted">al mes</span></span>
+                  <span class="price-yearly hidden text-2xl sm:text-3xl font-semibold text-white">699.000 COP <span class="text-sm font-normal text-muted">al año</span></span>
+                </div>
+
+                <ul class="space-y-3 text-sm text-muted mb-8 list-none p-0">
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Dispositivos ilimitados</li>
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Usuarios ilimitados</li>
+                  <li class="flex items-center gap-2"><span class="text-accent">&#10003;</span> Soporte prioritario 24/7</li>
+                </ul>
+              </div>
+
+              <a href="#newsletter" class="block text-center w-full py-3 px-6 rounded-pill border border-border text-white text-sm font-medium no-underline transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                Elegir plan
+              </a>
             </article>
           </div>
+        </fieldset>
+      </div>
+    </section>
 
-          <!-- Plan Empresa -->
-          <div class="col">
-            <article class="card h-100 rounded-4 p-4 d-flex flex-column justify-content-between">
-              <div>
-                <h3 class="h5 fw-bold mb-2">Empresa</h3>
-                <p class="display-6 fw-bold mb-1">$110 <span class="fs-6 fw-normal text-secondary">USD / mes</span></p>
-                <p class="small text-secondary mb-4">Por repositorio · Cobertura crítica continua</p>
-                <ul class="list-group list-group-flush mb-4">
-                  <li class="list-group-item bg-transparent px-0">Auditoría continua y pentesting dedicado</li>
-                  <li class="list-group-item bg-transparent px-0">Validación de parches antes de cada release</li>
-                  <li class="list-group-item bg-transparent px-0">Canal prioritario 24/7 con equipo Valhalla</li>
-                </ul>
-              </div>
-              <a href="#faq" class="btn btn-outline-light rounded-pill fw-semibold w-100 py-2">Elegir Empresa</a>
-            </article>
+    <!--BOLETÍN-->
+    <section id="newsletter" class="section newsletter-section" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter-box">
+          <h2 id="newsletter-title">Suscríbete y entérate de todo lo nuevo</h2>
+
+          <form class="newsletter-form" action="#newsletter" method="get">
+            <div class="form-field">
+              <label for="subscriber-name" class="sr-only">Nombre</label>
+              <input type="text" id="subscriber-name" name="name" placeholder="Nombre" required minlength="2">
+            </div>
+
+            <div class="form-field">
+              <label for="subscriber-email" class="sr-only">Correo</label>
+              <input type="email" id="subscriber-email" name="email" placeholder="Correo" required>
+            </div>
+
+            <button type="submit" class="btn btn-accent">Suscribirme</button>
+          </form>
+
+          <div class="community-block">
+            <p class="community-label">Únete a nuestra comunidad</p>
+            <ul class="social-links">
+              <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+              <li><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord</a></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ================= 6. TESTIMONIOS (#testimonials) ================= -->
-    <section id="testimonials" class="vh-section vh-testimonials-glow">
-      <div class="vh-container">
-        <div class="vh-testimonials-header">
-          <div>
-            <span class="vh-eyebrow">Testimonios</span>
-            <h2 class="vh-section-title">Lo que dicen nuestros clientes</h2>
-          </div>
-
-          <nav class="vh-slider-controls" aria-label="Navegación de testimonios">
-            <a href="#testimonial-1" class="vh-control-btn" aria-label="Testimonio 1">1</a>
-            <a href="#testimonial-2" class="vh-control-btn" aria-label="Testimonio 2">2</a>
-            <a href="#testimonial-3" class="vh-control-btn" aria-label="Testimonio 3">3</a>
-          </nav>
-        </div>
-
-        <div class="vh-testimonials-track">
-          <article id="testimonial-1" class="vh-testimonial-card vh-is-default">
-            <header class="vh-author">
-              <img src="assets/img/avatar-amelia.svg" alt="Retrato de Amelia Ortiz" width="56" height="56" loading="lazy">
-              <div>
-                <h3 class="vh-author-name">Amelia Ortiz</h3>
-                <p class="vh-author-role">Gerente general</p>
-              </div>
-            </header>
-            <blockquote class="vh-quote">
-              “Encontraron en una semana problemas críticos que llevábamos meses sin detectar. El reporte fue clarísimo y directo al grano.”
-            </blockquote>
-          </article>
-
-          <article id="testimonial-2" class="vh-testimonial-card">
-            <header class="vh-author">
-              <img src="assets/img/avatar-jacobo.svg" alt="Retrato de Jacobo Restrepo" width="56" height="56" loading="lazy">
-              <div>
-                <h3 class="vh-author-name">Jacobo Restrepo</h3>
-                <p class="vh-author-role">CTO</p>
-              </div>
-            </header>
-            <blockquote class="vh-quote">
-              “Su revisión de arquitectura nos permitió lanzar la nueva plataforma sin incidentes de latencia. Ahora auditamos cada trimestre.”
-            </blockquote>
-          </article>
-
-          <article id="testimonial-3" class="vh-testimonial-card">
-            <header class="vh-author">
-              <img src="assets/img/avatar-mariana.svg" alt="Retrato de Mariana Quintero" width="56" height="56" loading="lazy">
-              <div>
-                <h3 class="vh-author-name">Mariana Quintero</h3>
-                <p class="vh-author-role">Líder de producto</p>
-              </div>
-            </header>
-            <blockquote class="vh-quote">
-              “Por fin un informe técnico que tanto ingeniería como negocio entienden. Las prioridades quedaron claras desde el primer día.”
-            </blockquote>
-          </article>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ================= 7. FOOTER ================= -->
-  <footer class="vh-footer">
-    <div class="vh-container vh-footer-inner">
-      <p class="vh-copyright">© 2026 Valhalla. Todos los derechos reservados.</p>
-      <nav aria-label="Enlaces del pie de página">
-        <ul class="vh-footer-links">
-          <li><a href="#about">Nosotros</a></li>
-          <li><a href="#services">Servicios</a></li>
-          <li><a href="#testimonials">Testimonios</a></li>
-          <li><a href="#pricing">Precios</a></li>
-          <li><a href="#home">Subir ↑</a></li>
-        </ul>
-      </nav>
+  <!--PIE DE PÁGINA-->
+  <footer class="footer-wrapper">
+    <div class="container">
+      <div class="footer-card theme-light">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#home" class="brand-logo">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span>Asgard Home</span>
+            </a>
+            <p class="footer-tagline">Software de gestión del hogar con inteligencia artificial para una casa más segura.</p>
+          </div>
+
+          <div class="footer-columns">
+            <div class="footer-col">
+              <h3>Producto</h3>
+              <ul>
+                <li><a href="#features">Funcionalidades</a></li>
+                <li><a href="#stories">Historias</a></li>
+                <li><a href="#pricing">Planes</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3>Empresa</h3>
+              <ul>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#newsletter">Boletín</a></li>
+                <li><a href="#home">Volver arriba &uarr;</a></li>
+              </ul>
+            </div>
+
+            <div id="platforms" class="footer-col">
+              <h3>Disponible en</h3>
+              <ul class="platforms-list">
+                <li>Windows</li>
+                <li>macOS</li>
+                <li>Linux</li>
+                <li>Web</li>
+                <li>iOS</li>
+                <li>Android</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Asgard Home. Todos los derechos reservados.</p>
+        </div>
+      </div>
     </div>
   </footer>
 
